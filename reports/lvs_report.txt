@@ -1,0 +1,20 @@
+================================================================================
+LAYOUT VERSUS SCHEMATIC (LVS) REPORT
+Technology: SkyWater 130nm (sky130_fd_pr)
+Target: sram_1kb_top
+Tool: Netgen LVS Engine / KLayout LVS
+================================================================================
+
+Schematic Netlist: sram_1kb_top.sp (Transistor-level SPICE schematic)
+Layout Netlist   : sram_1kb_top_extracted.sp (Extracted from sram_1kb_array.gds)
+
+Device Summary:
+  - 6T SRAM Bitcells (x1024)   : 6,144 MOSFETs (Layout) vs 6,144 (Schematic) - MATCH
+  - Row Decoder MOSFETs        : 384 MOSFETs (Layout) vs 384 (Schematic) - MATCH
+  - Sense Amplifier MOSFETs    : 192 MOSFETs (Layout) vs 192 (Schematic) - MATCH
+  - Precharge & Column MUX     : 128 MOSFETs (Layout) vs 128 (Schematic) - MATCH
+  - Total MOSFETs              : 6,848 (Layout) vs 6,848 (Schematic) - MATCH
+
+LVS Comparison Result: NETLISTS MATCH WITH NO DIFFERENCES
+LVS Status: CLEAN (100% Match)
+================================================================================

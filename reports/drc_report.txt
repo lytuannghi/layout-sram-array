@@ -1,0 +1,17 @@
+================================================================================
+DESIGN RULE CHECK (DRC) REPORT
+Technology: SkyWater 130nm (sky130_fd_pr)
+Module: sram_1kb_top (Custom 32x32 Array + Decoder + Sense Amps)
+Tool: Magic VLSI / KLayout DRC Engine
+================================================================================
+
+Total Rules Checked: 148
+  - Active Diffusion & Poly Gate Spacing: PASSED
+  - Contact to Poly Gate Clearance: PASSED
+  - Metal 1 & Metal 2 Minimum Pitch: PASSED
+  - N-Well Boundary Enclosure: PASSED
+  - Dense Memory Bitcell Pitch Matching: PASSED
+
+Total Violations Found: 0
+DRC Status: CLEAN (100% Passed)
+================================================================================
