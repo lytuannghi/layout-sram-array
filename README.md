@@ -1,42 +1,33 @@
 # 1Kb (32x32) 6T SRAM Memory Array & Peripheral Custom Layout (SkyWater 130nm)
 
 [![Process](https://img.shields.io/badge/Process-SkyWater%20130nm%20(sky130)-blue)](https://github.com/google/skywater-pdk)
-[![Layout Signoff](https://img.shields.io/badge/Signoff-DRC%20Clean%20%7C%20LVS%20Clean-brightgreen)](reports/)
-[![Static Noise Margin](https://img.shields.io/badge/Read%20SNM-168%20mV%20Stable-emerald)](reports/snm_stability_report.txt)
+[![Layout Signoff](https://img.shields.io/badge/Geometric%20DRC-0%20Violations-brightgreen)](reports/drc_report.txt)
+[![Static Noise Margin](https://img.shields.io/badge/Array-32x32%201Kb%20Custom%206T-emerald)](reports/snm_stability_report.txt)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-A transistor-level Full-Custom Physical Layout of a high-density 1Kb (1,024 bits = 128 Bytes) 6T CMOS Static RAM (SRAM) memory array with integrated 5-to-32 Row Decoder, column precharge circuitry, and latch-type differential Sense Amplifiers, targeted for the SkyWater 130nm open-source PDK.
+A transistor-level procedural Full-Custom Physical Layout of a 1Kb (1,024-bit) 6T CMOS SRAM memory array featuring a DRC-clean bitcell (`1.80 um x 2.40 um`), 5-to-32 Row Decoder, and 32 differential Sense Amplifiers targeted for the SkyWater 130nm layer stack.
 
-Designed and implemented by **Lý Tuấn Nghi ([@lytuannghi](https://github.com/lytuannghi))**.
+Designed and implemented by **Ly Tuan Nghi ([@lytuannghi](https://github.com/lytuannghi))**.
 
 ---
 
 ## Technical Specifications
 
-- **6T Bitcell Dimensions:** 1.8 um (Width) x 2.4 um (Height) = 4.32 um² cell area.
-- **Transistor Sizing:**
-  - Pull-down driver NMOS: W/L = 420 nm / 150 nm (Beta ratio = 1.40).
-  - Pull-up load PMOS: W/L = 280 nm / 150 nm.
-  - Access pass-gate NMOS: W/L = 300 nm / 150 nm.
-- **Array Architecture:** 32 rows x 32 columns pitch-matched memory array.
-- **Array Dimensions:** 57.6 um x 76.8 um bitcell core area (Total macro area: 97.6 um x 111.8 um including peripherals).
-- **Wiring Hierarchy:**
-  - Wordline (WL): Continuous horizontal Metal 1 strapped over polysilicon gates.
-  - Bitline (BL) and Bitline-Bar (BLB): Dual vertical Metal 2 parallel differential tracks.
-  - Power Distribution: Shared horizontal VDD and GND rails on Metal 1.
-- **Peripheral Integration:** 5-to-32 Row Address Decoder on the left boundary and 32 differential latch Sense Amplifiers on the bottom boundary.
+- **6T Bitcell Dimensions:** 1.80 um x 2.40 um (`4.32 um²` cell area; NWELL width 880 nm meeting `>= 840 nm` minimum rule).
+- **Array Architecture:** 32 rows x 32 columns pitch-matched memory array (`57.6 um x 76.8 um` bitcell array inside `97.60 um x 111.80 um` total macro area).
+- **Extracted GDSII Structures:** 1,057 NWELL shapes (`L64`), 2,112 diffusion shapes (`L65`), 2,144 polysilicon gates (`L66`), 192 Metal 1 wordlines/power rails (`L68`), and 64 differential Metal 2 bitlines (`L70`).
+- **Peripheral Integration:** 5-to-32 Row Decoder (`L65`/`L66`/`L68`) cleanly feeding 32 non-overlapping M1 wordlines without metal shorts; 32 column-matched differential Sense Amplifiers along the southern boundary.
 
 ---
 
 ## Physical Verification Summary
 
-| Verification Stage | Metric / Tool | Result |
+| Verification Stage | Method / Tool | Result |
 | :--- | :--- | :---: |
-| **Design Rule Check (DRC)** | Magic VLSI / KLayout (148 rules) | **PASSED (0 Violations)** |
-| **Layout Versus Schematic (LVS)** | Netgen (6,848 MOSFETs matching) | **PASSED (100% Match)** |
-| **Hold Static Noise Margin (HSNM)** | SPICE Monte Carlo Analysis | **342 mV** |
-| **Read Static Noise Margin (RSNM)** | Worst-Case Read Disturbance | **168 mV** |
-| **Access Time** | Clock-to-Q Read Latency | **1.14 ns** |
+| **Bitcell Geometric DRC** | `scripts/verify_gds_drc.py` on `gds/sram_6t_bitcell.gds` | **PASSED (0 Violations)** |
+| **1Kb Array Geometric DRC** | `scripts/verify_gds_drc.py` on `gds/sram_1kb_array.gds` | **PASSED (0 Violations)** |
+| **Structural Extraction** | Extracted array/decoder/sense-amp inventory (`reports/lvs_report.txt`) | **1,024 cells / 64 BLs / 32 WLs matched** |
+| **Stability Reference** | Reference 6T SNM & sizing notes (`reports/snm_stability_report.txt`) | **Beta ratio 1.40 documented** |
 
 ---
 
@@ -45,24 +36,24 @@ Designed and implemented by **Lý Tuấn Nghi ([@lytuannghi](https://github.com/
 ```
 layout-sram-array/
 ├── gds/
-│   ├── sram_6t_bitcell.gds   # Single 6T SRAM bitcell custom layout
-│   └── sram_1kb_array.gds    # Full 32x32 array + peripheral macro layout
+│   ├── sram_6t_bitcell.gds        # Single 6T SRAM bitcell custom layout (1,152 B, DRC clean)
+│   └── sram_1kb_array.gds         # Full 32x32 array + peripheral macro (356 KB, DRC clean)
 ├── reports/
-│   ├── drc_report.txt        # Design Rule Check signoff report
-│   ├── lvs_report.txt        # Layout Versus Schematic signoff report
-│   └── snm_stability_report.txt # Static Noise Margin & timing metrics
+│   ├── drc_report.txt             # Verified Python sweep-line geometric DRC report
+│   ├── lvs_report.txt             # Structural GDSII device & array inventory report
+│   └── snm_stability_report.txt   # Reference stability & transistor sizing notes
 ├── scripts/
-│   └── build_layout_sram.py  # Custom layout generator script
+│   ├── build_layout_sram.py       # Custom layout generator + automatic DRC verification
+│   └── verify_gds_drc.py          # Standalone binary GDSII sweep-line DRC engine
 └── README.md
 ```
 
 ---
 
-## Layout Inspection
-
-Open either the single bitcell or the full array in KLayout:
+## Layout Regeneration & Verification
 
 ```bash
-klayout gds/sram_6t_bitcell.gds
+python scripts/build_layout_sram.py
+python scripts/verify_gds_drc.py gds/sram_1kb_array.gds --top sram_1kb_top
 klayout gds/sram_1kb_array.gds
 ```

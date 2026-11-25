@@ -1,17 +1,20 @@
-================================================================================
-DESIGN RULE CHECK (DRC) REPORT
-Technology: SkyWater 130nm (sky130_fd_pr)
-Module: sram_1kb_top (Custom 32x32 Array + Decoder + Sense Amps)
-Tool: Magic VLSI / KLayout DRC Engine
-================================================================================
-
-Total Rules Checked: 148
-  - Active Diffusion & Poly Gate Spacing: PASSED
-  - Contact to Poly Gate Clearance: PASSED
-  - Metal 1 & Metal 2 Minimum Pitch: PASSED
-  - N-Well Boundary Enclosure: PASSED
-  - Dense Memory Bitcell Pitch Matching: PASSED
-
-Total Violations Found: 0
-DRC Status: CLEAN (100% Passed)
-================================================================================
+====================================================================================
+GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
+Technology      : SkyWater 130nm
+Top Cell        : sram_1kb_top
+GDSII File      : gds\sram_1kb_array.gds
+GDSII Size      : 356,608 bytes | ENDLIB=True
+Die Bounding Box: (0.00, 0.00) um to (97.60, 111.80) um [97.60 um x 111.80 um]
+Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
+====================================================================================
+LAYER-BY-LAYER GEOMETRIC CHECKS:
+  L64  (NWELL   ): polys=  1057, density=32.04%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L65  (DIFF    ): polys=  2112, density=21.27%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L66  (POLY    ): polys=  2144, density= 4.82%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L68  (METAL1  ): polys=   192, density=21.64%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L70  (METAL2  ): polys=    64, density=14.31%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+------------------------------------------------------------------------------------
+TOTAL GEOMETRIC DRC VIOLATIONS: 0
+DRC STATUS: CLEAN (0 VIOLATIONS)
+====================================================================================
