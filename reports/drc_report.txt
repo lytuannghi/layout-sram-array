@@ -1,20 +1,21 @@
 ====================================================================================
 GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
 Technology      : SkyWater 130nm
-Top Cell        : sram_1kb_top
+Top Cell        : sram_1kb_top (Hierarchy Cells: 1)
 GDSII File      : gds\sram_1kb_array.gds
-GDSII Size      : 356,608 bytes | ENDLIB=True
-Die Bounding Box: (0.00, 0.00) um to (97.60, 111.80) um [97.60 um x 111.80 um]
+GDSII Size      : 291,900 bytes | Polygons=4,547 | Labels=12 | ENDLIB=True
+Die Bounding Box: (0.00, 0.00) um to (110.40, 111.80) um [110.40 um x 111.80 um]
 Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
 ====================================================================================
 LAYER-BY-LAYER GEOMETRIC CHECKS:
-  L64  (NWELL   ): polys=  1057, density=32.04%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L65  (DIFF    ): polys=  2112, density=21.27%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L66  (POLY    ): polys=  2144, density= 4.82%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L68  (METAL1  ): polys=   192, density=21.64%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L70  (METAL2  ): polys=    64, density=14.31%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L64  (NWELL   ): polys=    34, density=36.10%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L65  (DIFF    ): polys=  2112, density=21.35%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L66  (POLY    ): polys=  2144, density= 4.26%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L68  (METAL1  ): polys=   192, density=21.48%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L70  (METAL2  ): polys=    64, density=12.65%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
 ------------------------------------------------------------------------------------
-TOTAL GEOMETRIC DRC VIOLATIONS: 0
-DRC STATUS: CLEAN (0 VIOLATIONS)
+TOTAL GEOMETRIC DRC VIOLATIONS : 0
+SIGN-OFF GEOMETRIC VERDICT     : CLEAN - 0 VIOLATIONS
+Note: Foundry Magic/KLayout tape-out DRC uses PDK tech decks for full boolean rules.
 ====================================================================================

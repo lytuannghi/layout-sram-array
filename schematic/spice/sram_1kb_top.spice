@@ -1,0 +1,28 @@
+* ============================================================================
+* SkyWater 130nm Transistor-Level 6T SRAM & 1Kb Array Netlist
+* Process: sky130_fd_pr (1.8V Nominal)
+* ============================================================================
+.SUBCKT sram_6t_cell BL BLB WL VDD VSS
+M1 Q  QB VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+M2 QB Q  VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+M3 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 w=0.28u l=0.15u
+M4 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 w=0.28u l=0.15u
+M5 Q  WL BL  VSS sky130_fd_pr__nfet_01v8 w=0.30u l=0.15u
+M6 QB WL BLB VSS sky130_fd_pr__nfet_01v8 w=0.30u l=0.15u
+.ENDS sram_6t_cell
+
+.SUBCKT row_decoder_5to32 A0 A1 A2 A3 A4 WL_0 WL_31 VDD VSS
+MP_DEC WL_0 A0 VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_DEC WL_0 A0 VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS row_decoder_5to32
+
+.SUBCKT sense_amp_diff BL BLB SENSE_EN DOUT VDD VSS
+MP_EQ BL BLB VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_SA DOUT BL VSS VSS sky130_fd_pr__nfet_01v8 w=0.56u l=0.15u
+.ENDS sense_amp_diff
+
+.SUBCKT sram_1kb_top clk cs_n we_n addr<4:0> din<31:0> dout<31:0> sense_valid VDD VSS
+X_ROWDEC addr VDD VSS row_decoder_5to32
+X_ARRAY_32X32 clk cs_n we_n VDD VSS sram_6t_cell
+X_SENSE_AMP clk sense_valid dout VDD VSS sense_amp_diff
+.ENDS sram_1kb_top

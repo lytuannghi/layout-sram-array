@@ -1,0 +1,44 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN sram_1kb_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 110400 111800 ) ;
+
+COMPONENTS 3 ;
+  - X_ROWDEC row_decoder_5to32 + FIXED ( 4000 20000 ) N ;
+  - X_ARRAY_32X32 sram_6t_cell + FIXED ( 25000 20000 ) N ;
+  - X_SENSE_AMP sense_amp_diff + FIXED ( 25000 4000 ) N ;
+END COMPONENTS
+
+PINS 7 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -200 -2000 ) ( 200 2000 )
+    + FIXED ( 25200 98800 ) N ;
+  - cs_n + NET cs_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -200 -2000 ) ( 200 2000 )
+    + FIXED ( 26800 98800 ) N ;
+  - we_n + NET we_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -200 -2000 ) ( 200 2000 )
+    + FIXED ( 28400 98800 ) N ;
+  - addr + NET addr + DIRECTION INPUT + USE SIGNAL
+    + LAYER met1 ( -500 -1000 ) ( 500 1000 )
+    + FIXED ( 4500 21000 ) N ;
+  - din + NET din + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -200 -2000 ) ( 200 2000 )
+    + FIXED ( 34200 98800 ) N ;
+  - dout + NET dout + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -200 -1000 ) ( 200 1000 )
+    + FIXED ( 39200 5000 ) N ;
+  - sense_valid + NET sense_valid + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -200 -1000 ) ( 200 1000 )
+    + FIXED ( 45200 5000 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 84400 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 76400 36500 ) ;
+END SPECIALNETS
+
+END DESIGN

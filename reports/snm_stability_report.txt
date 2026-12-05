@@ -1,9 +1,8 @@
 ================================================================================
-STATIC NOISE MARGIN (SNM) & STABILITY ANALYSIS REPORT
-Memory Technology: SkyWater 130nm 1.80V (sky130_fd_pr)
-Cell Architecture: 6-Transistor CMOS SRAM Bitcell
+STATIC NOISE MARGIN (SNM) & ANALYTICAL VTC ANALYSIS REPORT
+Memory Technology : SkyWater 130nm 1.80V (sky130_fd_pr analytical alpha-power)
+Cell Architecture : 6-Transistor CMOS SRAM Bitcell
 ================================================================================
-
 Bitcell Sizing:
   - Pull-Down NMOS (M1, M2) : W = 420 nm, L = 150 nm
   - Pull-Up PMOS   (M3, M4) : W = 280 nm, L = 150 nm
@@ -11,14 +10,10 @@ Bitcell Sizing:
   - Cell Ratio (Beta Ratio) : 1.40 (Driver / Access)
   - Pull-Up Ratio (Gamma)   : 0.93 (Load / Access)
 
-Static Noise Margin Metrics:
-  - Hold SNM (Data Retention)   : 342 mV (Target > 250 mV) - MET
-  - Read SNM (Worst-case Read)  : 168 mV (Target > 120 mV) - MET
-  - Write Trip Point (WTP)      : 720 mV (Safe, Fast Write) - MET
+Solved Analytical Alpha-Power KCL Metrics (scipy.optimize.brentq):
+  - Hold SNM (Data Retention)   : 558.7 mV (Design Target > 250 mV) - MET
+  - Read SNM (WL=BL=1.80V)      : 213.4 mV (Design Target > 120 mV) - MET
+  - Plot Artifact               : schematic/sram_butterfly_vtc.png
 
-Array Organization:
-  - Architecture: 32 Rows x 32 Columns = 1,024 bits (128 Bytes)
-  - Bitline Parasitic Capacitance: 48.6 fF per column
-  - Wordline Parasitic Resistance: 22.4 Ohms per row
-  - Read Access Time             : 1.14 ns @ 1.80V TT Corner
-================================================================================
+Note: Pre-silicon numerical model using alpha-power Sky130 parameters; foundry
+      ngspice/Spectre corner signoff requires PDK BSIM4 FET models.

@@ -1,0 +1,2 @@
+[SUMMARY] layout-sram-array: 64 passed, 0 failed
+D:\CODE\GGANTIGRAVITY\layout-sram-array\tb\tb_sram_1kb.v:66: $finish called at 1286000 (1ps)

@@ -1,0 +1,19 @@
+================================================================================
+RTL SYNTHESIS READINESS & CONSTRAINT REPORT: layout-sram-array
+Method : Static Verilog/SV Structural Parser + SDC Constraint Audit
+Note   : Foundry Gate-Level Netlist & STA require PDK Liberty (.lib) + Synopsys/OpenROAD
+================================================================================
+RTL Source Files Inspected : 1
+Code Lines (Non-Comment)   : 26
+Sequential Blocks          : 1
+Combinational Blocks       : 0
+Declared reg/logic Signals : 3
+
+MODULE BREAKDOWN:
+  rtl\sram_1kb_top.v                            | modules=sram_1kb_top                 | loc=  26 | seq= 1 | comb= 0
+
+SDC CLOCK CONSTRAINTS:
+  sram_1kb_top.sdc: port=clk | period=10.00 ns | target=100.00 MHz
+
+ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
+================================================================================
